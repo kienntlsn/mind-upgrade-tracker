@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Nâng Cấp Tư Duy — Theo Dõi 4 Trụ Cột &amp; Problem Solving</title>
-  <meta name="description" content="Ứng dụng theo dõi tiến độ nâng cấp tư duy hằng ngày gồm sinh học não bộ, Deep Work, trí nhớ Feynman và lộ trình 5 cấp độ giải quyết vấn đề, tự động đồng bộ qua GitHub." />
+  <title>Tư Duy — Bắt đầu nhanh mỗi ngày</title>
+  <meta name="description" content="Ứng dụng tối giản theo dõi 4 trụ cột nâng cấp tư duy và luyện Problem Solving, tự động đồng bộ qua GitHub." />
   <meta name="theme-color" content="#0f766e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -15,588 +15,271 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
+  <div class="shell">
 
-    <!-- Header -->
-    <header class="app-header">
-      <div class="brand-block">
-        <h1>Nâng Cấp Tư Duy</h1>
-        <p>Theo dõi 4 trụ cột não bộ &amp; lộ trình giải quyết vấn đề</p>
+    <!-- Minimal Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <h1>Tư Duy</h1>
+        <span id="streak-chip" class="streak-chip tabular-nums" title="Số ngày liên tiếp đạt ít nhất 3/4 việc">
+          0 ngày
+        </span>
       </div>
-      <div class="header-actions">
-        <div class="pill tabular-nums" id="header-streak" title="Chuỗi ngày đạt từ 60 điểm trở lên">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 2c.5 3.5 3.5 5 5.5 7.5A7 7 0 1 1 6.5 17c0-2.5 1.5-4.5 2.5-6 0 2 1 3 2 3 0-3 1-7 1-12z"/>
-          </svg>
-          <span id="streak-badge-text">0 ngày</span>
-        </div>
-
-        <button id="sync-pill-btn" type="button" class="pill" style="cursor: pointer;" title="Thiết lập hoặc đồng bộ tự động qua GitHub">
+      <div class="topbar-actions">
+        <button id="sync-btn" type="button" class="btn btn-secondary btn-sm" title="Tự lưu lên GitHub">
           <span id="sync-dot" class="sync-dot"></span>
-          <span id="sync-pill-text">Bật tự lưu GitHub</span>
+          <span id="sync-label">Tự lưu</span>
         </button>
-
-        <button id="theme-toggle-btn" type="button" class="btn btn-secondary btn-icon" aria-label="Đổi giao diện Sáng / Tối" title="Đổi giao diện Sáng / Tối">
-          <svg id="theme-icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="theme-btn" type="button" class="btn btn-secondary btn-sm" aria-label="Đổi Sáng/Tối" title="Đổi Sáng / Tối">
+          <svg id="icon-sun" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
           </svg>
-          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
           </svg>
         </button>
       </div>
     </header>
 
-    <!-- First-time GitHub Auto-Sync Prompt Banner -->
-    <div id="setup-sync-banner" class="sync-banner">
-      <div class="sync-banner-text">
-        <strong>Tự lưu đám mây 0đ:</strong>
-        <span>Kết nối kho riêng <code class="mono">kienntlsn/mind-upgrade-data</code> 1 lần để tự động đồng bộ giữa điện thoại &amp; máy tính mà không cần xuất JSON.</span>
-      </div>
-      <div class="row-wrap">
-        <button id="banner-connect-btn" type="button" class="btn btn-primary btn-sm">Kết nối ngay (1 phút)</button>
-        <button id="banner-dismiss-btn" type="button" class="btn-link">Để sau</button>
-      </div>
-    </div>
-
-    <!-- Tabs -->
-    <nav class="tabs-bar" aria-label="Điều hướng chính">
-      <div class="tabs-scroll">
-        <button id="tab-btn-today" data-tab="today" type="button" class="tab-btn active">Hôm nay</button>
-        <button id="tab-btn-solving" data-tab="solving" type="button" class="tab-btn">Problem Solving</button>
-        <button id="tab-btn-stats" data-tab="stats" type="button" class="tab-btn">Thống kê &amp; Chuỗi ngày</button>
-      </div>
-      <span id="save-status" class="save-meta">Đã lưu cục bộ</span>
+    <!-- 2-Tab Switcher -->
+    <nav class="seg-tabs" aria-label="Chuyển mục">
+      <button id="tab-today" data-tab="today" type="button" class="seg-tab active">Hôm nay</button>
+      <button id="tab-solving" data-tab="solving" type="button" class="seg-tab">Luyện tư duy</button>
     </nav>
 
-    <!-- Main -->
     <main>
+    <!-- TAB 1: TODAY (Action-First, Zero Friction) -->
+    <div id="panel-today" class="panel">
 
-      <!-- TAB 1: TODAY -->
-      <section id="panel-today" class="tab-panel">
-        <!-- Date + Score -->
-        <div class="card today-top">
+      <!-- 1. Instant Start Focus Card -->
+      <section class="card focus-hero" aria-label="Bắt đầu tập trung ngay">
+        <div class="focus-head">
+          <span class="focus-title">Phá vỡ trạng thái ù lì ngay bây giờ</span>
+          <div class="duration-pills">
+            <button type="button" data-mins="15" class="dur-pill">15p</button>
+            <button type="button" data-mins="25" class="dur-pill active">25p</button>
+            <button type="button" data-mins="45" class="dur-pill">45p</button>
+          </div>
+        </div>
+
+        <!-- Idle View: Single Big Button -->
+        <div id="timer-idle-view">
+          <button id="timer-start-btn" type="button" class="btn btn-primary btn-lg">
+            Bắt đầu 25 phút tập trung
+          </button>
+        </div>
+
+        <!-- Active/Paused View -->
+        <div id="timer-active-view" class="hidden">
+          <div class="timer-running-box">
+            <div id="timer-display" class="timer-big tabular-nums">25:00</div>
+            <div id="timer-status-text" class="timer-sub">Tắt thông báo, chỉ làm đúng 1 việc duy nhất.</div>
+            <div class="progress-line">
+              <div id="timer-progress" class="progress-line-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="timer-btn-row" style="margin-top: 12px;">
+            <button id="timer-pause-btn" type="button" class="btn btn-secondary">Tạm dừng</button>
+            <button id="timer-done-btn" type="button" class="btn btn-primary">Xong phiên</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Just 4 Big Daily Taps -->
+      <section class="card" aria-label="4 việc hôm nay">
+        <div class="section-head">
+          <div class="date-nav">
+            <button id="prev-day-btn" type="button" class="btn btn-ghost btn-sm" aria-label="Ngày trước">&larr;</button>
+            <span id="date-label" class="section-label">Hôm nay</span>
+            <button id="next-day-btn" type="button" class="btn btn-ghost btn-sm" aria-label="Ngày sau">&rarr;</button>
+          </div>
+          <span id="today-count-label" class="day-counter tabular-nums">0 / 4 xong</span>
+        </div>
+
+        <div class="pillar-list">
+          <button id="tap-body" type="button" class="tap-card">
+            <span class="tap-circle" aria-hidden="true"></span>
+            <span class="tap-content">
+              <div class="tap-title">1. Ngủ đủ &amp; vận động 20 phút</div>
+              <div class="tap-hint">Ngủ ≥ 7h, ra mồ hôi, uống đủ nước — nạp năng lượng cho não</div>
+            </span>
+          </button>
+
+          <button id="tap-focus" type="button" class="tap-card">
+            <span class="tap-circle" aria-hidden="true"></span>
+            <span class="tap-content">
+              <div class="tap-title">2. Dọn rác &amp; không video ngắn</div>
+              <div class="tap-hint">30p sáng không cầm điện thoại, hạn chế TikTok / Reels / Shorts</div>
+            </span>
+          </button>
+
+          <button id="tap-deep" type="button" class="tap-card">
+            <span class="tap-circle" aria-hidden="true"></span>
+            <span class="tap-content">
+              <div class="tap-title">3. Tập trung sâu &amp; nhớ chủ động</div>
+              <div class="tap-hint" id="tap-deep-hint">Hoàn thành 1 phiên tập trung + tự gợi nhớ / viết 1 câu bài học</div>
+            </span>
+          </button>
+
+          <button id="tap-solve" type="button" class="tap-card">
+            <span class="tap-circle" aria-hidden="true"></span>
+            <span class="tap-content">
+              <div class="tap-title">4. Luyện 1 bài giải quyết vấn đề</div>
+              <div class="tap-hint">Chẻ nhỏ 1 bài tập tình huống hoặc 1 việc khó trong ngày</div>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. One-Line Daily Note (Optional) -->
+      <section class="card" aria-label="Ghi chú nhanh">
+        <div class="section-head" style="margin-bottom: 8px;">
+          <label for="daily-note" class="section-label">1 câu ghi nhớ hôm nay <span style="font-weight: 400; color: var(--fg-muted);">(tùy chọn)</span></label>
+          <span id="save-hint" style="font-size: 12px; color: var(--fg-muted);"></span>
+        </div>
+        <textarea id="daily-note" class="textarea" rows="2" placeholder="Hôm nay mình mới ngộ ra điều gì, hoặc bị vướng ở đâu?"></textarea>
+      </section>
+
+      <!-- 4. Compact 7-Day Rhythm + Optional 28-Day Toggle -->
+      <section class="card" aria-label="Nhịp 7 ngày">
+        <div class="section-head">
+          <span class="section-label">Nhịp 7 ngày gần nhất</span>
+          <button id="toggle-28-btn" type="button" class="btn btn-ghost btn-sm">Xem 28 ngày</button>
+        </div>
+        <div id="week-strip" class="week-strip"></div>
+        <div id="grid-28-wrap" class="hidden">
+          <div id="grid-28" class="grid-28"></div>
+          <div style="margin-top: 8px; font-size: 12px; color: var(--fg-muted); text-align: center;">
+            Chạm vào bất kỳ ngày nào để xem hoặc sửa. Đạt từ 3/4 việc sẽ tô xanh giữ chuỗi.
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- TAB 2: PROBLEM SOLVING (Focused & Light) -->
+    <div id="panel-solving" class="panel hidden">
+
+      <!-- Active Exercise / Quick Add -->
+      <section class="card">
+        <div class="section-head">
           <div>
-            <div class="date-controls">
-              <button id="prev-day-btn" type="button" class="btn btn-secondary btn-sm" aria-label="Ngày trước">&larr;</button>
-              <input id="checkin-date" type="date" aria-label="Chọn ngày check-in" class="input input-subtle tabular-nums" style="width: auto;" />
-              <button id="next-day-btn" type="button" class="btn btn-secondary btn-sm" aria-label="Ngày sau">&rarr;</button>
-              <button id="jump-today-btn" type="button" class="btn-link">Về hôm nay</button>
-            </div>
-            <p id="date-friendly-label" class="date-label"></p>
+            <span class="section-label">Bài tập &amp; Vấn đề của bạn</span>
+            <div id="cases-count-sub" style="font-size: 12px; color: var(--fg-muted);">0 bài đã hoàn thành</div>
           </div>
-
-          <div class="score-summary">
-            <div class="score-summary-text">
-              <div class="kpi-label">Điểm não bộ trong ngày</div>
-              <div>
-                <span id="today-score-value" class="score-big tabular-nums">0</span>
-                <span class="score-denom">/ 100</span>
-              </div>
-              <div id="today-score-tier" class="score-tier text-muted">Chưa check-in</div>
-            </div>
-            <svg width="66" height="66" viewBox="0 0 66 66" aria-hidden="true">
-              <circle cx="33" cy="33" r="27" fill="none" stroke="var(--border)" stroke-width="6"></circle>
-              <circle id="today-score-ring" cx="33" cy="33" r="27" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" stroke-dasharray="169.65" stroke-dashoffset="169.65" transform="rotate(-90 33 33)" style="transition: stroke-dashoffset 280ms ease;"></circle>
-              <text id="today-score-pct" x="33" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)" class="tabular-nums">0%</text>
-            </svg>
-          </div>
+          <button id="toggle-case-form-btn" type="button" class="btn btn-primary btn-sm">+ Thêm bài</button>
         </div>
 
-        <div class="today-grid">
-          <!-- Left: 4 Pillars -->
-          <div class="col-stack">
-            <!-- Pillar 1 -->
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <h2>1. Phần cứng sinh học</h2>
-                  <p>Ngủ đủ, bơm máu lên não và giữ đường huyết ổn định</p>
-                </div>
-                <span id="p1-score-badge" class="score-tag tabular-nums">0 / 30đ</span>
-              </div>
-
-              <div class="col-stack" style="gap: 12px;">
-                <div class="two-col">
-                  <div class="sub-box">
-                    <div class="slider-head">
-                      <label for="input-sleep">Giờ ngủ đêm qua</label>
-                      <span id="label-sleep-val" class="slider-val tabular-nums">0 giờ</span>
-                    </div>
-                    <input id="input-sleep" type="range" min="0" max="10" step="0.5" value="0" />
-                    <div class="slider-foot">
-                      <span>0h</span>
-                      <span>Mục tiêu ≥ 7h (+10đ)</span>
-                      <span>10h</span>
-                    </div>
-                  </div>
-
-                  <div class="sub-box">
-                    <div class="slider-head">
-                      <label for="input-cardio">Vận động Cardio</label>
-                      <span id="label-cardio-val" class="slider-val tabular-nums">0 phút</span>
-                    </div>
-                    <input id="input-cardio" type="range" min="0" max="90" step="5" value="0" />
-                    <div class="slider-foot">
-                      <span>0p</span>
-                      <span>Mục tiêu ≥ 20p (+12đ)</span>
-                      <span>90p</span>
-                    </div>
-                  </div>
-                </div>
-
-                <label class="check-row">
-                  <input id="check-nutrition" type="checkbox" />
-                  <div class="check-body">
-                    <div class="check-title-line">
-                      <span class="check-title">Uống đủ nước &amp; hạn chế đường tinh chế</span>
-                      <span class="check-pts tabular-nums">+8đ</span>
-                    </div>
-                    <p class="check-desc">Tránh trà sữa, đồ ngọt làm tụt năng lượng buổi chiều</p>
-                  </div>
-                </label>
-              </div>
+        <!-- Simple 3-Field Form -->
+        <form id="case-form" class="hidden" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; padding: 12px; border-radius: 10px; background: var(--surface-subtle);">
+          <input type="hidden" id="case-edit-id" value="" />
+          <div class="field">
+            <label for="case-title">Tên bài toán / tình huống *</label>
+            <input id="case-title" type="text" required class="input" style="background: var(--surface);" placeholder="VD: Quán cà phê hụt lợi nhuận 30%" />
+          </div>
+          <div class="row-wrap">
+            <div class="field" style="flex: 1; min-width: 140px;">
+              <label for="case-level">Cấp độ (1–5)</label>
+              <select id="case-level" class="select" style="background: var(--surface);">
+                <option value="1">Cấp 1 · Định nghĩa vấn đề</option>
+                <option value="2">Cấp 2 · Chẻ nhánh MECE</option>
+                <option value="3">Cấp 3 · Hỏi 5 Whys</option>
+                <option value="4">Cấp 4 · Đảo ngược &amp; Rủi ro</option>
+                <option value="5">Cấp 5 · Case tổng hợp</option>
+              </select>
             </div>
-
-            <!-- Pillar 2 -->
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <h2>2. Dọn rác &amp; Tập trung sâu</h2>
-                  <p>Bảo vệ sự chú ý khỏi kích thích ngắn và đa nhiệm</p>
-                </div>
-                <span id="p2-score-badge" class="score-tag tabular-nums">0 / 30đ</span>
-              </div>
-
-              <div class="col-stack" style="gap: 12px;">
-                <div class="two-col">
-                  <label class="check-row">
-                    <input id="check-morning-phone" type="checkbox" />
-                    <div class="check-body">
-                      <div class="check-title-line">
-                        <span class="check-title">Không điện thoại 30p sáng</span>
-                        <span class="check-pts tabular-nums">+8đ</span>
-                      </div>
-                      <p class="check-desc">Giữ đầu óc sạch nhiễu ngay khi thức dậy</p>
-                    </div>
-                  </label>
-
-                  <label class="check-row">
-                    <input id="check-no-shorts" type="checkbox" />
-                    <div class="check-body">
-                      <div class="check-title-line">
-                        <span class="check-title">Cắt video ngắn vô thức</span>
-                        <span class="check-pts tabular-nums">+10đ</span>
-                      </div>
-                      <p class="check-desc">Không lướt TikTok / Reels / Shorts quá đà</p>
-                    </div>
-                  </label>
-                </div>
-
-                <div class="sub-box">
-                  <div class="slider-head">
-                    <label for="input-deepwork">Tổng thời gian Deep Work (đơn nhiệm, tắt thông báo)</label>
-                    <span id="label-deepwork-val" class="slider-val tabular-nums">0 phút</span>
-                  </div>
-                  <input id="input-deepwork" type="range" min="0" max="240" step="5" value="0" />
-                  <div class="slider-foot">
-                    <span>0p</span>
-                    <span>Mục tiêu ≥ 45p (+12đ)</span>
-                    <span>240p</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Pillar 3 & 4 -->
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <h2>3 &amp; 4. Ghi nhớ sâu &amp; Giải quyết vấn đề</h2>
-                  <p>Biến thông tin thành tư duy sắc bén qua viết và thực chiến</p>
-                </div>
-                <span id="p34-score-badge" class="score-tag tabular-nums">0 / 40đ</span>
-              </div>
-
-              <div class="col-stack" style="gap: 12px;">
-                <div class="two-col">
-                  <label class="check-row">
-                    <input id="check-recall" type="checkbox" />
-                    <div class="check-body">
-                      <div class="check-title-line">
-                        <span class="check-title">Active Recall / Ôn ngắt quãng</span>
-                        <span class="check-pts tabular-nums">+10đ</span>
-                      </div>
-                      <p class="check-desc">Tự gấp tài liệu và gợi nhớ lại thay vì đọc lướt</p>
-                    </div>
-                  </label>
-
-                  <label class="check-row">
-                    <input id="check-problem-solving" type="checkbox" />
-                    <div class="check-body">
-                      <div class="check-title-line">
-                        <span class="check-title">Luyện Problem Solving</span>
-                        <span class="check-pts tabular-nums">+20đ</span>
-                      </div>
-                      <p class="check-desc">Chẻ nhỏ 1 tình huống hoặc gỡ 1 vấn đề thật</p>
-                    </div>
-                  </label>
-                </div>
-
-                <div class="field">
-                  <div class="row-between">
-                    <label for="input-feynman">
-                      Ghi chú Feynman hôm nay
-                      <span class="field-hint">(diễn đạt 1 điều mới học bằng lời đơn giản, +10đ khi viết ≥ 20 ký tự)</span>
-                    </label>
-                    <span id="feynman-earned-badge" class="check-pts" style="font-weight: 600;">0đ</span>
-                  </div>
-                  <textarea id="input-feynman" class="textarea textarea-subtle" rows="3" placeholder="Ví dụ: MECE giúp chia bài toán thành các nhánh không trùng, không sót để tránh chạy quảng cáo trước khi biết lỗi ở doanh thu hay chi phí..."></textarea>
-                </div>
-              </div>
+            <div class="field" style="flex: 1; min-width: 120px;">
+              <label for="case-status">Trạng thái</label>
+              <select id="case-status" class="select" style="background: var(--surface);">
+                <option value="in_progress">Đang luyện</option>
+                <option value="done">Hoàn thành</option>
+              </select>
             </div>
           </div>
-
-          <!-- Right: Timer + Clarity -->
-          <div class="col-stack">
-            <div class="card">
-              <div class="card-header" style="margin-bottom: 12px; padding-bottom: 10px;">
-                <div>
-                  <h2>Đồng hồ Deep Work</h2>
-                  <p>Chính xác cả khi tắt màn hình điện thoại</p>
-                </div>
-                <span id="timer-state-pill" class="score-tag">Sẵn sàng</span>
-              </div>
-
-              <div class="timer-face">
-                <div id="timer-display" class="timer-digits tabular-nums">45:00</div>
-                <div class="progress-track">
-                  <div id="timer-progress" class="progress-fill" style="width: 0%;"></div>
-                </div>
-              </div>
-
-              <div class="preset-row">
-                <button type="button" data-mins="25" class="timer-preset btn btn-secondary btn-sm">25p</button>
-                <button type="button" data-mins="45" class="timer-preset btn btn-secondary btn-sm">45p</button>
-                <button type="button" data-mins="60" class="timer-preset btn btn-secondary btn-sm">60p</button>
-              </div>
-
-              <div class="timer-actions">
-                <button id="timer-toggle-btn" type="button" class="btn btn-primary">Bắt đầu</button>
-                <button id="timer-reset-btn" type="button" class="btn btn-secondary">Đặt lại</button>
-              </div>
-              <div style="text-align: center;">
-                <button id="timer-log-btn" type="button" class="btn-link">+ Cộng nhanh 15 phút Deep Work</button>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="slider-head" style="margin-bottom: 4px;">
-                <label for="input-clarity" style="font-size: 14px;">Độ minh mẫn thực tế</label>
-                <span id="label-clarity-val" class="slider-val tabular-nums" style="font-size: 14px;">5 / 10</span>
-              </div>
-              <p class="check-desc" style="margin-bottom: 10px;">
-                Tự chấm cảm giác đầu óc hôm nay (1 = rất ù lì, 10 = cực kỳ sắc bén) để đối chiếu với thói quen ở mục Thống kê.
-              </p>
-              <input id="input-clarity" type="range" min="1" max="10" step="1" value="5" />
-              <div class="slider-foot">
-                <span>1 · Ù lì</span>
-                <span>5 · Ổn</span>
-                <span>10 · Sắc bén</span>
-              </div>
-            </div>
-
-            <div class="card">
-              <div style="font-size: 13px; font-weight: 650; margin-bottom: 4px;">Nguyên tắc tuần đầu</div>
-              <p class="check-desc" style="line-height: 1.55;">
-                Đạt từ <strong>60 điểm trở lên</strong> được tính là 1 ngày duy trì chuỗi (Streak). Ưu tiên ngủ đủ, vận động 20p và 1 phiên Deep Work trước khi đòi hỏi hoàn hảo.
-              </p>
-            </div>
+          <div class="field">
+            <label for="case-summary">Cách bạn phân tích</label>
+            <textarea id="case-summary" rows="3" class="textarea" style="background: var(--surface);" placeholder="Gạch đầu dòng nhanh hướng phân tích của bạn..."></textarea>
           </div>
+          <div class="field">
+            <label for="case-blindspot">Điểm mù / Bài học rút ra</label>
+            <textarea id="case-blindspot" rows="2" class="textarea" style="background: var(--surface);" placeholder="Chỗ nào bị nhảy cóc hay bỏ sót?"></textarea>
+          </div>
+          <div class="row-wrap" style="justify-content: flex-end;">
+            <button id="cancel-case-btn" type="button" class="btn btn-secondary btn-sm">Hủy</button>
+            <button type="submit" class="btn btn-primary btn-sm">Lưu</button>
+          </div>
+        </form>
+
+        <div id="cases-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </section>
+
+      <!-- 4 One-Line Pocket Questions -->
+      <section class="card">
+        <div class="section-head" style="margin-bottom: 10px;">
+          <span class="section-label">4 câu hỏi bỏ túi trước khi giải</span>
+        </div>
+        <div class="cheatsheet-list">
+          <div class="cheat-row"><strong>1. Framing:</strong> <span>Mình đang chữa triệu chứng hay giải đúng gốc?</span></div>
+          <div class="cheat-row"><strong>2. MECE:</strong> <span>Tách thành các nhánh nhỏ — có trùng hay sót không?</span></div>
+          <div class="cheat-row"><strong>3. 5 Whys:</strong> <span>Có số liệu/bằng chứng cho lý do này chưa?</span></div>
+          <div class="cheat-row"><strong>4. Inversion:</strong> <span>Cách nào chắc chắn làm kế hoạch này thất bại?</span></div>
         </div>
       </section>
 
-      <!-- TAB 2: PROBLEM SOLVING -->
-      <section id="panel-solving" class="tab-panel hidden">
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h2>Lộ trình 5 cấp độ Problem Solving</h2>
-              <p>Mỗi cấp độ cần hoàn thành ít nhất 3 bài tập tình huống hoặc vấn đề thực tế để thành thục</p>
-            </div>
-            <span id="overall-ps-progress" class="score-tag tabular-nums">0 / 15 bài</span>
-          </div>
-          <div id="levels-grid" class="levels-grid"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h2>Nhật ký bài tập &amp; Vấn đề thực tế</h2>
-              <p>Ghi lại phân tích và điểm mù logic sau mỗi buổi luyện để không lặp lại sai lầm cũ</p>
-            </div>
-            <button id="open-case-form-btn" type="button" class="btn btn-primary btn-sm">+ Ghi bài tập mới</button>
-          </div>
-
-          <form id="case-form" class="case-form hidden">
-            <div class="row-between">
-              <strong id="case-form-title" style="font-size: 14px;">Thêm bài tập / vấn đề mới</strong>
-              <button id="cancel-case-form-btn" type="button" class="btn-link text-muted">Đóng</button>
-            </div>
-            <input type="hidden" id="case-edit-id" value="" />
-
-            <div class="two-col">
-              <div class="field">
-                <label for="case-title">Tên bài toán / tình huống *</label>
-                <input id="case-title" type="text" required class="input" placeholder="VD: Quán cà phê hụt lợi nhuận 30%" />
-              </div>
-              <div class="two-col">
-                <div class="field">
-                  <label for="case-level">Cấp độ</label>
-                  <select id="case-level" class="select">
-                    <option value="1">Cấp 1: Framing</option>
-                    <option value="2">Cấp 2: Issue Tree</option>
-                    <option value="3">Cấp 3: 5 Whys</option>
-                    <option value="4">Cấp 4: Inversion</option>
-                    <option value="5">Cấp 5: Case tổng hợp</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="case-status">Trạng thái</label>
-                  <select id="case-status" class="select">
-                    <option value="in_progress">Đang luyện</option>
-                    <option value="done">Hoàn thành</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <div class="three-col">
-              <div class="field">
-                <label for="case-type">Phân loại</label>
-                <select id="case-type" class="select">
-                  <option value="case_study">Bài tập tình huống</option>
-                  <option value="real_life">Vấn đề thực tế</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="case-date">Ngày thực hiện</label>
-                <input id="case-date" type="date" class="input tabular-nums" />
-              </div>
-              <div class="field">
-                <label for="case-rating">Điểm đánh giá (1–10)</label>
-                <input id="case-rating" type="number" min="0" max="10" value="7" class="input tabular-nums" />
-              </div>
-            </div>
-
-            <div class="field">
-              <label>Khung tư duy đã dùng</label>
-              <div class="fw-group">
-                <label class="fw-chip"><input type="checkbox" value="Problem Framing" class="case-fw-cb" /> Problem Framing</label>
-                <label class="fw-chip"><input type="checkbox" value="Issue Tree / MECE" class="case-fw-cb" /> Issue Tree / MECE</label>
-                <label class="fw-chip"><input type="checkbox" value="5 Whys" class="case-fw-cb" /> 5 Whys</label>
-                <label class="fw-chip"><input type="checkbox" value="First Principles" class="case-fw-cb" /> First Principles</label>
-                <label class="fw-chip"><input type="checkbox" value="Inversion" class="case-fw-cb" /> Inversion</label>
-              </div>
-            </div>
-
-            <div class="two-col">
-              <div class="field">
-                <label for="case-summary">Tóm tắt cách phân tích / giải quyết</label>
-                <textarea id="case-summary" rows="3" class="textarea" placeholder="Cây vấn đề, giả thuyết hoặc phương án bạn chọn..."></textarea>
-              </div>
-              <div class="field">
-                <label for="case-blindspot">Điểm mù phát hiện &amp; bài học rút ra</label>
-                <textarea id="case-blindspot" rows="3" class="textarea" placeholder="Bạn bị nhảy cóc bước nào? Bỏ sót yếu tố nào?"></textarea>
-              </div>
-            </div>
-
-            <div class="row-wrap" style="justify-content: flex-end;">
-              <button id="cancel-case-btn-bottom" type="button" class="btn btn-secondary btn-sm">Hủy</button>
-              <button type="submit" class="btn btn-primary btn-sm">Lưu bài tập</button>
-            </div>
-          </form>
-
-          <div class="filter-strip" style="margin-bottom: 12px;">
-            <button type="button" data-filter="all" class="filter-pill active">Tất cả</button>
-            <button type="button" data-filter="in_progress" class="filter-pill">Đang luyện</button>
-            <button type="button" data-filter="done" class="filter-pill">Hoàn thành</button>
-            <button type="button" data-filter="lvl-1" class="filter-pill">Cấp 1</button>
-            <button type="button" data-filter="lvl-2" class="filter-pill">Cấp 2</button>
-            <button type="button" data-filter="lvl-3" class="filter-pill">Cấp 3</button>
-            <button type="button" data-filter="lvl-4" class="filter-pill">Cấp 4</button>
-            <button type="button" data-filter="lvl-5" class="filter-pill">Cấp 5</button>
-          </div>
-
-          <div id="cases-list" class="col-stack" style="gap: 12px;"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h2>Sổ tay nhanh 4 khung tư duy</h2>
-              <p>Đọc lướt 15 giây trước khi giải bài để tránh nhảy thẳng vào giải pháp cảm tính</p>
-            </div>
-          </div>
-          <div id="frameworks-cheatsheet" class="two-col"></div>
-        </div>
-      </section>
-
-      <!-- TAB 3: STATS -->
-      <section id="panel-stats" class="tab-panel hidden">
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">Chuỗi ngày hiện tại</div>
-            <div id="stat-streak" class="kpi-val tabular-nums">0 ngày</div>
-            <div id="stat-best-streak" class="kpi-sub tabular-nums">Kỷ lục: 0 ngày</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Điểm TB 7 ngày</div>
-            <div id="stat-avg-score" class="kpi-val tabular-nums">0 / 100</div>
-            <div id="stat-avg-clarity" class="kpi-sub tabular-nums">Minh mẫn TB: —</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Deep Work 7 ngày</div>
-            <div id="stat-deepwork-total" class="kpi-val tabular-nums">0 phút</div>
-            <div id="stat-cardio-total" class="kpi-sub tabular-nums">Cardio: 0 phút</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Bài tập hoàn thành</div>
-            <div id="stat-cases-done" class="kpi-val tabular-nums">0 bài</div>
-            <div id="stat-feynman-count" class="kpi-sub tabular-nums">Ghi chú Feynman: 0</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h2>Xu hướng 14 ngày gần nhất</h2>
-              <p>Cột: Điểm thói quen (0–100) · Đường: Độ minh mẫn tự chấm (quy đổi ×10)</p>
-            </div>
-            <div class="row-wrap" style="font-size: 12px; color: var(--fg-muted);">
-              <span class="row-wrap" style="gap: 5px;">
-                <span style="width: 11px; height: 11px; border-radius: 3px; background: var(--chart-1); display: inline-block;"></span>
-                Điểm não bộ
-              </span>
-              <span class="row-wrap" style="gap: 5px;">
-                <span style="width: 12px; height: 3px; background: var(--chart-2); display: inline-block;"></span>
-                Độ minh mẫn
-              </span>
-            </div>
-          </div>
-          <div id="trend-chart-container" class="chart-scroll"></div>
-          <div id="trend-chart-readout" class="chart-readout">
-            Chạm hoặc bấm vào một cột ngày để xem chi tiết.
-          </div>
-        </div>
-
-        <div class="stats-bottom">
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2>Nhịp đều đặn 28 ngày</h2>
-                <p>Bấm vào từng ô để xem lại nhật ký ngày đó</p>
-              </div>
-              <div class="row-wrap" style="gap: 4px; font-size: 12px; color: var(--fg-muted);">
-                <span>Thấp</span>
-                <span style="width: 12px; height: 12px; border-radius: 3px; background: var(--surface-subtle); border: 1px solid var(--border);"></span>
-                <span style="width: 12px; height: 12px; border-radius: 3px; background: var(--success); opacity: 0.28;"></span>
-                <span style="width: 12px; height: 12px; border-radius: 3px; background: var(--success); opacity: 0.68;"></span>
-                <span style="width: 12px; height: 12px; border-radius: 3px; background: var(--success);"></span>
-                <span>Cao</span>
-              </div>
-            </div>
-            <div id="heatmap-grid" class="heatmap-grid"></div>
-            <div id="heatmap-detail" class="heatmap-detail">
-              Chọn một ngày trên lưới để xem chi tiết giấc ngủ, Deep Work và ghi chú Feynman.
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2>Cân bằng 4 trụ cột (7 ngày qua)</h2>
-                <p>Nhìn nhanh mắt xích yếu nhất để tập trung vá trước</p>
-              </div>
-            </div>
-            <div id="pillar-balance-bars" class="pillar-list"></div>
-            <div id="pillar-insight" class="insight-box"></div>
-          </div>
-        </div>
-      </section>
-
+    </div>
     </main>
   </div>
 
-  <!-- GitHub Auto-Sync & Backup Modal -->
+  <!-- Minimal GitHub Auto-Sync Modal -->
   <div id="sync-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
     <div class="modal-card">
-      <div class="modal-head">
-        <h2 id="sync-modal-title">Tự lưu GitHub &amp; Dữ liệu</h2>
-        <button id="close-sync-modal-btn" type="button" class="btn-link text-muted">Đóng</button>
+      <div class="row-between">
+        <strong id="sync-modal-title" style="font-size: 16px;">Tự lưu đám mây (GitHub)</strong>
+        <button id="close-modal-btn" type="button" class="btn btn-ghost btn-sm">Đóng</button>
       </div>
 
-      <!-- Section 1: GitHub Auto-Sync -->
-      <div class="modal-section">
-        <div class="row-between">
-          <strong style="font-size: 13px;">1. Đồng bộ tự động vào kho GitHub riêng tư</strong>
-          <span id="modal-sync-badge" class="score-tag">Chưa kết nối</span>
+      <ol class="steps-list">
+        <li>Mở <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="link">tạo GitHub Token &rarr;</a>, đặt tên tùy ý.</li>
+        <li>Mục <strong>Repository access</strong> &rarr; <strong>Only select repositories</strong> &rarr; chọn <code class="mono">mind-upgrade-data</code>.</li>
+        <li>Mục <strong>Permissions &rarr; Contents</strong> &rarr; chọn <strong>Read and write</strong> &rarr; <strong>Generate token</strong> rồi dán vào đây (1 lần duy nhất).</li>
+      </ol>
+
+      <div class="field">
+        <label for="gh-token">GitHub Token <span style="font-weight: 400;">(lưu riêng trên máy bạn)</span></label>
+        <input id="gh-token" type="password" autocomplete="off" class="input mono" placeholder="github_pat_..." />
+      </div>
+
+      <details style="font-size: 12px; color: var(--fg-muted);">
+        <summary style="cursor: pointer;">Kho lưu trữ mặc định: <code class="mono">kienntlsn/mind-upgrade-data</code></summary>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
+          <input id="gh-owner" type="text" class="input mono" value="kienntlsn" aria-label="Tài khoản GitHub" />
+          <input id="gh-repo" type="text" class="input mono" value="mind-upgrade-data" aria-label="Tên kho dữ liệu" />
         </div>
+      </details>
 
-        <ol class="steps-list">
-          <li>Mở trang tạo token riêng tư: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="btn-link" style="padding: 0;">GitHub Fine-grained Token &rarr;</a></li>
-          <li>Đặt tên (VD: <code class="mono">mind-upgrade-sync</code>). Mục <strong>Repository access</strong> chọn <strong>Only select repositories</strong> &rarr; chọn duy nhất <code class="mono">mind-upgrade-data</code>.</li>
-          <li>Mục <strong>Permissions &rarr; Repository permissions &rarr; Contents</strong> chọn <strong>Read and write</strong>, rồi bấm <strong>Generate token</strong> và dán vào ô bên dưới (chỉ cần làm 1 lần trên mỗi thiết bị).</li>
-        </ol>
+      <div class="row-wrap">
+        <button id="gh-connect-btn" type="button" class="btn btn-primary btn-sm">Kết nối &amp; Tự lưu</button>
+        <button id="gh-sync-now-btn" type="button" class="btn btn-secondary btn-sm hidden">Đồng bộ ngay</button>
+        <button id="gh-disconnect-btn" type="button" class="btn btn-ghost btn-sm hidden" style="color: var(--error);">Ngắt kết nối</button>
+      </div>
 
-        <div class="two-col">
-          <div class="field">
-            <label for="gh-owner">Tài khoản GitHub</label>
-            <input id="gh-owner" type="text" class="input input-subtle mono" value="kienntlsn" />
-          </div>
-          <div class="field">
-            <label for="gh-repo">Kho dữ liệu riêng tư</label>
-            <input id="gh-repo" type="text" class="input input-subtle mono" value="mind-upgrade-data" />
-          </div>
-        </div>
+      <div id="sync-feedback" class="feedback hidden"></div>
 
-        <div class="field">
-          <label for="gh-token">GitHub Personal Access Token <span class="field-hint">(chỉ lưu trên trình duyệt máy bạn)</span></label>
-          <input id="gh-token" type="password" autocomplete="off" class="input mono" placeholder="github_pat_..." />
-        </div>
+      <hr class="divider" />
 
+      <div class="row-between">
+        <span style="font-size: 12px; color: var(--fg-muted);">Khác</span>
         <div class="row-wrap">
-          <button id="gh-connect-btn" type="button" class="btn btn-primary btn-sm">Lưu &amp; Đồng bộ ngay</button>
-          <button id="gh-sync-now-btn" type="button" class="btn btn-secondary btn-sm hidden">Đồng bộ lại ngay</button>
-          <button id="gh-disconnect-btn" type="button" class="btn btn-danger-outline btn-sm hidden">Ngắt kết nối</button>
+          <button id="export-btn" type="button" class="btn btn-secondary btn-sm">Xuất JSON</button>
+          <button id="reset-btn" type="button" class="btn btn-ghost btn-sm" style="color: var(--error);">Xóa dữ liệu</button>
         </div>
-
-        <div id="sync-feedback" class="feedback-box hidden"></div>
       </div>
 
-      <!-- Section 2: Manual JSON Backup (Optional fallback) -->
-      <div class="modal-section">
-        <strong style="font-size: 13px;">2. Sao lưu thủ công (tùy chọn)</strong>
+      <div id="reset-confirm" class="hidden row-between" style="padding: 8px 10px; border-radius: 8px; background: var(--surface-subtle); font-size: 12px;">
+        <span style="color: var(--error);">Xóa sạch toàn bộ dữ liệu?</span>
         <div class="row-wrap">
-          <button id="export-file-btn" type="button" class="btn btn-secondary btn-sm">Tải file .json</button>
-          <label for="import-file-input" class="btn btn-secondary btn-sm">Nhập file .json</label>
-          <input id="import-file-input" type="file" accept=".json,application/json" class="hidden" />
-          <button id="load-demo-btn" type="button" class="btn btn-secondary btn-sm">Nạp dữ liệu mẫu 7 ngày</button>
-        </div>
-      </div>
-
-      <!-- Section 3: Reset -->
-      <div class="modal-section">
-        <div class="row-between">
-          <strong style="font-size: 13px;">3. Đặt lại dữ liệu</strong>
-          <button id="reset-all-btn" type="button" class="btn btn-danger-outline btn-sm">Xóa toàn bộ dữ liệu</button>
-        </div>
-        <div id="reset-confirm-box" class="inline-confirm hidden">
-          <span class="text-error">Xác nhận xóa sạch mọi check-in và nhật ký?</span>
-          <div class="row-wrap">
-            <button id="cancel-reset-btn" type="button" class="btn btn-secondary btn-sm">Hủy</button>
-            <button id="confirm-reset-btn" type="button" class="btn btn-danger btn-sm">Xóa hẳn</button>
-          </div>
+          <button id="reset-cancel-btn" type="button" class="btn btn-secondary btn-sm">Hủy</button>
+          <button id="reset-ok-btn" type="button" class="btn btn-danger btn-sm">Xóa hẳn</button>
         </div>
       </div>
     </div>
