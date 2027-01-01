@@ -160,6 +160,51 @@
     <!-- TAB 2: PROBLEM SOLVING (Focused & Light) -->
     <div id="panel-solving" class="panel hidden">
 
+      <!-- Kim Tứ Đồ 4C Visual Card -->
+      <section class="card" aria-label="Kim tứ đồ 4C tư duy sắc bén">
+        <div class="section-head" style="margin-bottom: 12px;">
+          <span class="section-label">Kim Tứ Đồ 4C · Tư duy sắc bén</span>
+          <a href="kim-tu-do-4c.jpg" download="kim-tu-do-4c.jpg" class="btn btn-ghost btn-sm">Tải ảnh</a>
+        </div>
+
+        <div class="quadrant-wrap">
+          <div class="quadrant-grid">
+            <div class="quad-cell quad-1">
+              <svg class="quad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 1v4"/><path d="M12 19v4"/><path d="M1 12h4"/><path d="M19 12h4"/>
+              </svg>
+              <div class="quad-title">1. CHỐT</div>
+              <div class="quad-sub">Chốt đúng vấn đề</div>
+            </div>
+
+            <div class="quad-cell quad-2">
+              <svg class="quad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9.5" y="2.5" width="5" height="4" rx="1"/><rect x="3.5" y="10.5" width="5" height="4" rx="1"/><rect x="15.5" y="10.5" width="5" height="4" rx="1"/><rect x="2" y="18" width="4" height="3.5" rx="0.8"/><rect x="7" y="18" width="4" height="3.5" rx="0.8"/><rect x="13" y="18" width="4" height="3.5" rx="0.8"/><rect x="18" y="18" width="4" height="3.5" rx="0.8"/><path d="M12 6.5V8.5H6V10.5M12 8.5H18V10.5M6 14.5V16H4V18M6 16H9V18M18 14.5V16H15V18M18 16H20V18"/>
+              </svg>
+              <div class="quad-title">2. CHẺ</div>
+              <div class="quad-sub">Chẻ không trùng, không sót</div>
+            </div>
+
+            <div class="quad-cell quad-3">
+              <svg class="quad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><path d="M8 8l1.2 1.2L11.5 7"/><path d="M8 13l1.2 1.2L11.5 12"/><circle cx="16.5" cy="15.5" r="3.5"/><path d="m19.2 18.2 2.3 2.3"/>
+              </svg>
+              <div class="quad-title">3. CHECK</div>
+              <div class="quad-sub">Check thực tế tới gốc</div>
+            </div>
+
+            <div class="quad-cell quad-4">
+              <svg class="quad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.5 4.5 5.8v5.5c0 5 3.2 9.4 7.5 10.7 4.3-1.3 7.5-5.7 7.5-10.7V5.8L12 2.5Z"/><path d="M12 7v9"/>
+              </svg>
+              <div class="quad-title">4. CHẶN</div>
+              <div class="quad-sub">Chặn rủi ro chí mạng</div>
+            </div>
+          </div>
+          <div class="quadrant-center" aria-hidden="true">4C</div>
+        </div>
+      </section>
+
       <!-- Active Exercise / Quick Add -->
       <section class="card">
         <div class="section-head">
@@ -170,7 +215,7 @@
           <button id="toggle-case-form-btn" type="button" class="btn btn-primary btn-sm">+ Thêm bài</button>
         </div>
 
-        <!-- Simple 3-Field Form -->
+        <!-- Simple Form -->
         <form id="case-form" class="hidden" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; padding: 12px; border-radius: 10px; background: var(--surface-subtle);">
           <input type="hidden" id="case-edit-id" value="" />
           <div class="field">
@@ -181,10 +226,10 @@
             <div class="field" style="flex: 1; min-width: 140px;">
               <label for="case-level">Cấp độ (1–5)</label>
               <select id="case-level" class="select" style="background: var(--surface);">
-                <option value="1">Cấp 1 · Định nghĩa vấn đề</option>
+                <option value="1">Cấp 1 · Chốt vấn đề</option>
                 <option value="2">Cấp 2 · Chẻ nhánh MECE</option>
-                <option value="3">Cấp 3 · Hỏi 5 Whys</option>
-                <option value="4">Cấp 4 · Đảo ngược &amp; Rủi ro</option>
+                <option value="3">Cấp 3 · Check gốc 5 Whys</option>
+                <option value="4">Cấp 4 · Chặn rủi ro</option>
                 <option value="5">Cấp 5 · Case tổng hợp</option>
               </select>
             </div>
@@ -211,19 +256,6 @@
         </form>
 
         <div id="cases-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
-      </section>
-
-      <!-- 4 One-Line Pocket Questions -->
-      <section class="card">
-        <div class="section-head" style="margin-bottom: 10px;">
-          <span class="section-label">4 câu hỏi bỏ túi trước khi giải</span>
-        </div>
-        <div class="cheatsheet-list">
-          <div class="cheat-row"><strong>1. Framing:</strong> <span>Mình đang chữa triệu chứng hay giải đúng gốc?</span></div>
-          <div class="cheat-row"><strong>2. MECE:</strong> <span>Tách thành các nhánh nhỏ — có trùng hay sót không?</span></div>
-          <div class="cheat-row"><strong>3. 5 Whys:</strong> <span>Có số liệu/bằng chứng cho lý do này chưa?</span></div>
-          <div class="cheat-row"><strong>4. Inversion:</strong> <span>Cách nào chắc chắn làm kế hoạch này thất bại?</span></div>
-        </div>
       </section>
 
     </div>
